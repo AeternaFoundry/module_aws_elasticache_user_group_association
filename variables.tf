@@ -6,12 +6,19 @@ Required:
     - user_id
 Optional:
     - region
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
     user_group_id = string
     user_id       = string
     region        = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 

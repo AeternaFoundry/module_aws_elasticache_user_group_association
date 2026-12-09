@@ -4,5 +4,13 @@ resource "aws_elasticache_user_group_association" "elasticache_user_group_associ
   user_group_id = each.value.user_group_id
   user_id       = each.value.user_id
   region        = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
